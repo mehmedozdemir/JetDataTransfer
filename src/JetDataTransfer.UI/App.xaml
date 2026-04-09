@@ -1,0 +1,27 @@
+﻿<Application x:Class="JetDataTransfer.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:conv="clr-namespace:JetDataTransfer.UI.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Value converters -->
+            <conv:BoolToVisibleConverter         x:Key="BoolToVisibleConverter"/>
+            <conv:InverseBoolToVisibleConverter  x:Key="InverseBoolToVisibleConverter"/>
+            <conv:NullToCollapsedConverter       x:Key="NullToCollapsedConverter"/>
+            <conv:ZeroToVisibleConverter         x:Key="ZeroToVisibleConverter"/>
+            <conv:StepVisibilityConverter        x:Key="StepVisibilityConverter"/>
+            <conv:StepActiveConverter            x:Key="StepActiveConverter"/>
+            <conv:StepCompletedConverter         x:Key="StepCompletedConverter"/>
+            <conv:StepGt1Converter               x:Key="StepGt1Converter"/>
+            <conv:StepLastLabelConverter         x:Key="StepLastLabelConverter"/>
+            <conv:BoolToColorConverter           x:Key="BoolToColorConverter"/>
+            <conv:BoolToEnabledLabelConverter    x:Key="BoolToEnabledLabelConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

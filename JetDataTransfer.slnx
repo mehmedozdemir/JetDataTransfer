@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JetDataTransfer.Application/JetDataTransfer.Application.csproj" />
+    <Project Path="src/JetDataTransfer.Domain/JetDataTransfer.Domain.csproj" />
+    <Project Path="src/JetDataTransfer.Infrastructure/JetDataTransfer.Infrastructure.csproj" />
+    <Project Path="src/JetDataTransfer.UI/JetDataTransfer.UI.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,274 @@
+<UserControl x:Class="JetDataTransfer.UI.Views.Pages.NewTransferWizardPage"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+         xmlns:vm="clr-namespace:JetDataTransfer.UI.ViewModels">
+
+    <Grid Margin="32,24,32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,24">
+            <TextBlock Text="New Transfer" FontSize="28" FontWeight="SemiBold"/>
+            <TextBlock Text="Configure a data transfer job in 4 steps"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </StackPanel>
+
+        <!-- Step indicator -->
+        <Grid Grid.Row="1" Margin="0,0,0,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <local:StepIndicator Grid.Column="0" StepNumber="1" StepLabel="Connections"
+                                 IsActive="{Binding CurrentStep, Converter={StaticResource StepActiveConverter}, ConverterParameter=1}"
+                                 IsCompleted="{Binding CurrentStep, Converter={StaticResource StepCompletedConverter}, ConverterParameter=1}"
+                                 xmlns:local="clr-namespace:JetDataTransfer.UI.Views.Controls"/>
+            <Rectangle Grid.Column="1" Height="2" Width="40" Fill="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+            <local:StepIndicator Grid.Column="2" StepNumber="2" StepLabel="Tables"
+                                 IsActive="{Binding CurrentStep, Converter={StaticResource StepActiveConverter}, ConverterParameter=2}"
+                                 IsCompleted="{Binding CurrentStep, Converter={StaticResource StepCompletedConverter}, ConverterParameter=2}"
+                                 xmlns:local="clr-namespace:JetDataTransfer.UI.Views.Controls"/>
+            <Rectangle Grid.Column="3" Height="2" Width="40" Fill="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+            <local:StepIndicator Grid.Column="4" StepNumber="3" StepLabel="Mapping"
+                                 IsActive="{Binding CurrentStep, Converter={StaticResource StepActiveConverter}, ConverterParameter=3}"
+                                 IsCompleted="{Binding CurrentStep, Converter={StaticResource StepCompletedConverter}, ConverterParameter=3}"
+                                 xmlns:local="clr-namespace:JetDataTransfer.UI.Views.Controls"/>
+            <Rectangle Grid.Column="5" Height="2" Width="40" Fill="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+            <local:StepIndicator Grid.Column="6" StepNumber="4" StepLabel="Options"
+                                 IsActive="{Binding CurrentStep, Converter={StaticResource StepActiveConverter}, ConverterParameter=4}"
+                                 IsCompleted="{Binding CurrentStep, Converter={StaticResource StepCompletedConverter}, ConverterParameter=4}"
+                                 xmlns:local="clr-namespace:JetDataTransfer.UI.Views.Controls"/>
+        </Grid>
+
+        <!-- Step content -->
+        <ui:Card Grid.Row="2" Padding="28">
+            <Grid>
+                <!-- Step 1: Connections -->
+                <Grid Visibility="{Binding CurrentStep, Converter={StaticResource StepVisibilityConverter}, ConverterParameter=1}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Source Connection" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <TextBlock Text="Select the database you want to transfer data FROM"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,16" FontSize="13"/>
+                        <ListBox ItemsSource="{Binding Connections}"
+                                 SelectedItem="{Binding SelectedSource}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="4,6">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding DatabaseType}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12"/>
+                                        <TextBlock Text="{Binding Host}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+
+                    <ui:SymbolIcon Grid.Column="1" Symbol="ArrowRight24" FontSize="28"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource SystemAccentColorPrimaryBrush}"/>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Target Connection" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <TextBlock Text="Select the database you want to transfer data TO"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,16" FontSize="13"/>
+                        <ListBox ItemsSource="{Binding Connections}"
+                                 SelectedItem="{Binding SelectedTarget}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="4,6">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding DatabaseType}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12"/>
+                                        <TextBlock Text="{Binding Host}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" FontSize="12"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Step 2: Tables -->
+                <Grid Visibility="{Binding CurrentStep, Converter={StaticResource StepVisibilityConverter}, ConverterParameter=2}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Select Tables to Transfer"
+                               FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <ui:TextBox Grid.Row="1"
+                                Text="{Binding TableSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                PlaceholderText="Search tables..."
+                                Icon="{ui:SymbolIcon Search24}"
+                                Margin="0,0,0,12"/>
+                    <DataGrid Grid.Row="2"
+                              ItemsSource="{Binding FilteredTables}"
+                              AutoGenerateColumns="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              IsReadOnly="False">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="36"/>
+                            <DataGridTextColumn Header="Schema" Binding="{Binding Schema}" Width="120" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Table" Binding="{Binding Name}" Width="*" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Row Count" Binding="{Binding RowCount, StringFormat=N0}" Width="100" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Target Schema" Binding="{Binding TargetSchema, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
+                            <DataGridTextColumn Header="Target Table" Binding="{Binding TargetName, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="WHERE Filter" Binding="{Binding WhereFilter, UpdateSourceTrigger=PropertyChanged}" Width="160"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+
+                <!-- Step 3: Column Mapping -->
+                <Grid Visibility="{Binding CurrentStep, Converter={StaticResource StepVisibilityConverter}, ConverterParameter=3}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Table list on left -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Selected Tables" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <ListBox ItemsSource="{Binding AvailableTables}"
+                                 SelectedItem="{Binding SelectedTableForMapping}"
+                                 SelectionChanged="TableMappingList_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding FullName}" Margin="2,4"
+                                               Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibleConverter}}"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+
+                    <!-- Mapping grid on right -->
+                    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                        <TextBlock Text="Column Mappings" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding SelectedTableForMapping.FullName}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,12"/>
+                        <DataGrid ItemsSource="{Binding ColumnMappings}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal">
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn Header="Enabled" Binding="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
+                                <DataGridTextColumn Header="Source Column" Binding="{Binding SourceColumn}" Width="*" IsReadOnly="True"/>
+                                <DataGridTextColumn Header="Target Column" Binding="{Binding TargetColumn, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Step 4: Transfer Options -->
+                <ScrollViewer Visibility="{Binding CurrentStep, Converter={StaticResource StepVisibilityConverter}, ConverterParameter=4}"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel MaxWidth="600">
+                        <TextBlock Text="Transfer Options" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Job Name" FontSize="13" Margin="0,0,0,4"/>
+                        <ui:TextBox Text="{Binding JobName, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="e.g. Balıkesir → Local Daily Sync"
+                                    Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Description (optional)" FontSize="13" Margin="0,0,0,4"/>
+                        <ui:TextBox Text="{Binding JobDescription, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="Brief description of this transfer"
+                                    Margin="0,0,0,16"/>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Conflict Strategy" FontSize="13" Margin="0,0,0,4"/>
+                                <ComboBox ItemsSource="{Binding ConflictStrategies}"
+                                          SelectedItem="{Binding ConflictStrategy}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Batch Size" FontSize="13" Margin="0,0,0,4"/>
+                                <ui:TextBox Text="{Binding BatchSize, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Separator Margin="0,8,0,16"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <ui:ToggleSwitch IsChecked="{Binding ScheduleEnabled}" Margin="0,0,12,0"/>
+                            <TextBlock Text="Enable Scheduled Execution" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding ScheduleEnabled, Converter={StaticResource BoolToVisibleConverter}}"
+                                    Margin="0,0,0,16">
+                            <TextBlock Text="Cron Expression" FontSize="13" Margin="0,0,0,4"/>
+                            <ui:TextBox Text="{Binding CronExpression, UpdateSourceTrigger=PropertyChanged}"
+                                        PlaceholderText="0 0 2 * * ? (daily at 02:00)"/>
+                            <TextBlock Text="Format: Seconds Minutes Hours DayOfMonth Month DayOfWeek"
+                                       FontSize="11" Margin="0,4,0,0"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+
+                        <Separator Margin="0,8,0,16"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <ui:ToggleSwitch IsChecked="{Binding RunNow}" Margin="0,0,12,0"/>
+                            <TextBlock Text="Run immediately after saving" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding StatusMessage}" Margin="0,16,0,0"
+                                   Foreground="#EF4444" FontSize="13"
+                                   Visibility="{Binding StatusMessage, Converter={StaticResource NullToCollapsedConverter}}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </ui:Card>
+
+        <!-- Navigation buttons -->
+        <Grid Grid.Row="3" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Text="{Binding StatusMessage}"
+                       Foreground="#EF4444" VerticalAlignment="Center"/>
+
+            <ui:Button Grid.Column="1" Content="Back"
+                       Icon="{ui:SymbolIcon ArrowLeft24}"
+                       Command="{Binding BackCommand}"
+                       IsEnabled="{Binding CurrentStep, Converter={StaticResource StepGt1Converter}}"
+                       Appearance="Secondary"/>
+
+            <ui:Button Grid.Column="3"
+                       Content="{Binding CurrentStep, Converter={StaticResource StepLastLabelConverter}}"
+                       Icon="{ui:SymbolIcon ArrowRight24}"
+                       Command="{Binding NextOrFinishAsyncCommand}"
+                       Appearance="Primary"/>
+        </Grid>
+    </Grid>
+</UserControl>
+
+
+
